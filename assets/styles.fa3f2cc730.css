@@ -739,3 +739,41 @@ h1, h2, h3, h4 { color: var(--white); }
 @media (pointer: coarse), (max-width: 767px) {
   .dev-mods a, .articles h2 a { display: inline-flex; align-items: center; min-height: var(--target); }
 }
+
+/* ---------------------------------------------------------------- round 14: measured against the six reference screenshots
+   Values measured on the 390 view (reference ≈ 2.35 image px per CSS px). Phone values first; wider screens keep round 13. */
+@media (max-width: 767px) {
+  /* dark cards: ≈29px from the edge, 24px corners, 15px apart, 22px inner padding, art ≈ 200×170 */
+  .dark-cards { margin-inline: 8px; gap: 15px; margin-top: var(--s8); }
+  .dark-card { padding: 36px 22px 22px; border-radius: 24px; gap: var(--s1h); }
+  .dark-card .art { max-width: 230px; height: 170px; margin: 0 auto var(--s3); }
+  .dark-card h3 { font-size: 1.375rem; line-height: 1.35; }
+  .dark-card p { font-size: 1.0625rem; line-height: 1.6; }
+  .dark-card .btn { margin-top: var(--s1h); }
+  /* pills: ≈43px tall, 2px edge, ≈17px side padding (44px kept for touch) */
+  .btn { min-height: var(--target); padding: 0 17px; font-size: 1rem; }
+  .btn-row .btn { padding: 0 var(--s3); }
+  /* featured card: ≈15px from the edge, 22px padding, 25px corners */
+  .feature-band .container { padding-inline: 15px; }
+  .feature-card { padding: 30px 22px; border-radius: 25px; gap: var(--s4); }
+  .feature-copy h2 { font-size: 1.75rem; }
+  .feature-copy p { font-size: 1.0625rem; }
+  /* trust: centred 27px heading, 48px icons, 19px item heads, text ≈37px from the edge, ≈210px per item */
+  .trust-band h2 { font-size: 1.6875rem; line-height: 1.35; }
+  .trust-list { padding-inline: 16px; margin-top: 60px; gap: 72px; }
+  .trust-list .ti { width: 48px; height: 48px; margin-bottom: 20px; }
+  .trust-list h3 { font-size: 1.1875rem; }
+  .trust-list p { font-size: 1.0625rem; line-height: 1.6; margin-top: var(--s1); }
+  /* footer: ≈15px margins, a one-line wordmark ≈40px tall, 20px white icons, 16px links, grey 13px heads */
+  .site-footer .container { padding-inline: 15px; }
+  .footer-brand .logo-word { flex-direction: row; align-items: baseline; gap: var(--s1h); }
+  .footer-brand .logo-word b { font-size: 2.125rem; line-height: 1.15; }
+  .footer-brand .logo-word .wm-latin { height: 20px; margin-top: 0; }
+  .footer-social svg { width: 20px; height: 20px; }
+  .site-footer .footer-social { gap: 0; }
+  .footer-social a { width: var(--target); height: var(--target); }
+  .site-footer li a { font-size: 1rem; }
+  .site-footer ul { gap: 0; }
+  .site-footer h2 { font-size: 0.8125rem; margin-bottom: var(--s3); }
+  .footer-top { gap: 56px var(--s3); }
+}
