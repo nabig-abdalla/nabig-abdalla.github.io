@@ -777,3 +777,7 @@ h1, h2, h3, h4 { color: var(--white); }
   .site-footer h2 { font-size: 0.8125rem; margin-bottom: var(--s3); }
   .footer-top { gap: 56px var(--s3); }
 }
+
+/* Footer company name (owner's order, 25 Dec 2026): the official name under the wordmark, company contact under it. */
+.site-footer .footer-company { font-weight: 700; font-size: 1.125rem; color: var(--white); margin-top: var(--s2); }
+.site-footer .footer-contact { margin-block: var(--s1) var(--s3); }
