@@ -1,6 +1,6 @@
 /* معيار لنظم المعلومات — design system (round 9: one spacing grid, one type scale, full state set; MEYAR identity, Sage-style structure).
    Brand colours are taken verbatim from GoogleAppsScript/brand/README.md and the approved SVGs.
-   One brand colour (the brand black) for headings and buttons; one support colour (MEYAR orange) to mark.
+   Round 11: brand black for text; deep green for buttons and dark surfaces; bright green on dark; green marks. MEYAR orange stays in the brand files only.
    Every colour lives in :root; components use tokens only (a unit test enforces it). See docs/DESIGN_SYSTEM.md §0. */
 
 /* Text: IBM Plex Sans Arabic 400. Bold Arabic (700) is Alexandria, the brand's Arabic display face,
@@ -19,24 +19,36 @@
   --brand-bg: #F5F3EF;           /* interface background: alternate sections */
   --white: #FFFFFF;
 
+  /* Round 11 identity (owner, 25 Dec 2026): Sage-style greens with the MEYAR mark and name. Own values, not Sage's.
+     Deep green carries buttons, the dark band and the footer; bright green marks and acts on dark surfaces only
+     (1.98:1 on white, so never text or a control edge on light). */
+  --green-deep: #00382A;         /* primary buttons on light, dark band, footer — white text 13.13:1 */
+  --green-deep-2: #0E4A38;       /* primary hover — white text 10.22:1 */
+  --green-bright: #00D45F;       /* on dark: buttons, links, focus — 6.62:1 on deep green; black text on it 9.72:1 */
+  --green-text: #007A4D;         /* links and accents on light — 5.40:1 on white, 4.92:1 on #F2F5F3 */
+  --green-mark: #009A4E;         /* marks on light: status dots, rules, the mark's tick — 3.66:1 on white */
+  --green-wash: #F2F5F3;         /* alternate sections — black text 17.57:1 */
+  --green-dark-text: #B9CFC6;    /* body text on deep green — 8.01:1 */
+  --green-dark-rule: #1D5443;    /* hairlines on deep green (decorative) */
+
   /* Derived (not in the brand files): needed for AA text and controls. */
   --orange-text: #A84A08;        /* orange as text/links on light — 5.76:1 on white, 5.19:1 on #F5F3EF */
   --ink-2: #474B49;              /* secondary text — 8.86:1 on white, 7.99:1 on #F5F3EF */
   --muted: #5C605E;              /* captions — 6.38:1 on white, 5.76:1 on #F5F3EF */
-  --rule: #E6E2DA;               /* hairlines (decorative) */
+  --rule: #E1E7E3;               /* hairlines (decorative) */
   --rule-strong: #8A857C;        /* control borders — 3.31:1 on #F5F3EF, 3.6:1 on white */
-  --dark-text: #B4BAB7;          /* text on black — 9.78:1 */
-  --dark-rule: #2A302E;
+  --dark-text: var(--green-dark-text);  /* text on the deep-green surfaces — 8.01:1 */
+  --dark-rule: var(--green-dark-rule);
   --ink-hover: #262C2A;          /* primary button hover: a step lighter than the brand black (14.23:1 with white text) */
   --error: #B42318;              /* form errors only — 6.57:1 */
 
   /* Roles (used by every component) */
   --paper: var(--white);
-  --paper-2: var(--brand-bg);
+  --paper-2: var(--green-wash);
   --surface: var(--white);
   --ink: var(--brand-black);
-  --accent: var(--orange-text);
-  --mark: var(--brand-orange);
+  --accent: var(--green-text);
+  --mark: var(--green-mark);
   --background: var(--paper);
   --text-primary: var(--ink);
   --text-secondary: var(--ink-2);
@@ -79,7 +91,7 @@
   --target: 44px;                 /* minimum touch target on coarse pointers */
 
   /* Shape & motion: soft corners, flat — borders instead of shadows */
-  --radius: 6px; --radius-lg: 10px;
+  --radius: 8px; --radius-lg: 16px; --radius-pill: 999px;
   --dur: 160ms; --dur-in: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
   --icon: 18px; --icon-stroke: 1.75;
   --btn-h: 48px;
@@ -117,27 +129,27 @@ ul, ol { margin: 0; padding: 0; }
 .h3 { font-size: var(--fs-h3); }
 .mt-8 { margin-top: var(--s8); }
 
-/* Buttons: brand black; outline; on dark, orange */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1h); min-height: var(--btn-h); padding: 0 var(--s3); border-radius: var(--radius); border: 1px solid var(--ink); font: inherit; font-size: var(--fs-btn); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+/* Buttons: pill; deep green; outline; on dark, bright green with black text */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1h); min-height: var(--btn-h); padding: 0 var(--s4); border-radius: var(--radius-pill); border: 1px solid var(--ink); font: inherit; font-size: var(--fs-btn); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .btn .icon { width: 16px; height: 16px; }
-.btn--primary { background: var(--ink); color: var(--white); }
-.btn--primary:hover { background: var(--ink-hover); border-color: var(--ink-hover); color: var(--white); }
+.btn--primary { background: var(--green-deep); border-color: var(--green-deep); color: var(--white); }
+.btn--primary:hover { background: var(--green-deep-2); border-color: var(--green-deep-2); color: var(--white); }
 .btn--secondary, .btn--ghost { background: transparent; color: var(--ink); }
 .btn--secondary:hover, .btn--ghost:hover { background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .btn:active { transform: translateY(1px); }
-.btn--primary:active { background: var(--ink); border-color: var(--ink); }
+.btn--primary:active { background: var(--green-deep); border-color: var(--green-deep); }
 .btn--secondary:active, .btn--ghost:active { background: var(--rule); }
 .btn--sm { white-space: nowrap; min-height: var(--target); padding: 0 var(--s2); font-size: var(--fs-btn-sm); }
 .btn[disabled] { background: var(--paper-2); border-color: var(--rule-strong); color: var(--muted); cursor: not-allowed; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
 @media (max-width: 479px) { .btn-row .btn { flex: 1 1 100%; } }
-.on-dark .btn--primary { background: var(--brand-orange-dark); border-color: var(--brand-orange-dark); color: var(--brand-black); }
+.on-dark .btn--primary { background: var(--green-bright); border-color: var(--green-bright); color: var(--brand-black); }
 .on-dark .btn--primary:hover { background: var(--white); border-color: var(--white); color: var(--brand-black); }
-.on-dark .btn--ghost { color: var(--white); border-color: var(--dark-text); }
+.on-dark .btn--ghost { color: var(--white); border-color: var(--green-dark-text); }
 .on-dark .btn--ghost:hover { background: transparent; color: var(--white); border-color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
-.on-dark .btn--primary:active { background: var(--brand-orange-dark); border-color: var(--brand-orange-dark); }
-/* Focus on black: the black ring would vanish, so dark areas ring in the brand's orange-on-dark (7.03:1). */
-.on-dark, .site-footer, .skip { --focus-ring: var(--brand-orange-dark); }
+.on-dark .btn--primary:active { background: var(--green-bright); border-color: var(--green-bright); }
+/* Focus on deep green: the black ring would vanish, so dark areas ring in bright green (6.62:1). */
+.on-dark, .site-footer, .skip { --focus-ring: var(--green-bright); }
 .text-link { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--target); color: var(--ink); text-decoration: none; font-size: var(--fs-nav); }
 .text-link:hover { color: var(--accent); text-decoration: underline; }
 .text-link .icon { width: 16px; height: 16px; }
@@ -148,7 +160,7 @@ ul, ol { margin: 0; padding: 0; }
 [dir="ltr"] :is(.more, .text-link, .ind-card, .card-actions a):hover .icon.flip { translate: 3px 0; }
 .more .icon { width: 16px; height: 16px; }
 
-/* Status: a word in a quiet pill; the orange dot marks what works today */
+/* Status: a word in a quiet pill; the green dot marks what works today */
 .badge { display: inline-flex; align-items: center; gap: var(--s1); height: 26px; padding: 0 var(--s1h); border: 1px solid var(--rule); border-radius: 999px; background: var(--white); font-size: var(--fs-caption); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--ink); }
 .badge::before { content: ""; width: 7px; height: 7px; border: 1.5px solid currentColor; border-radius: 50%; flex: none; box-sizing: border-box; }
 .badge--available::before, .badge--live::before { background: var(--mark); border-color: var(--mark); }
@@ -164,10 +176,15 @@ ul, ol { margin: 0; padding: 0; }
 .header-bar { display: flex; align-items: center; gap: var(--s4); height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; gap: var(--s1h); color: var(--ink); text-decoration: none; flex: none; }
 .logo svg { width: 36px; height: 36px; }
+.logo { color: var(--green-deep); --logo-tick: var(--green-mark); }
+/* Wordmark (round 11): one colour, bold, tight, no ornament — «معيار» in Alexandria 700, «meyar» lowercase in Inter 700.
+   The approved MY mark keeps its shape (src/brand is untouched); CSS recolours it to the wordmark's colour. */
+.logo svg path { stroke: currentColor; }
+.logo svg path:last-child { stroke: var(--logo-tick); }
 .logo-word { display: flex; flex-direction: column; line-height: 1; }
-.logo-word b { font-size: var(--fs-logo); font-weight: 700; }
-.logo-word span { font-family: "Space Grotesk", var(--font-en); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.3em; color: var(--ink-2); margin-top: var(--s1); }
-.logo:hover { color: var(--ink); }
+.logo-word b { font-size: 1.5rem; font-weight: 700; letter-spacing: 0; }
+.logo-word span { font-family: var(--font-en); font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.02em; text-transform: lowercase; margin-top: var(--s0); }
+.logo:hover { color: var(--green-deep-2); }
 .primary-nav { display: none; }
 .header-actions { display: flex; align-items: center; gap: var(--s2); margin-inline-start: auto; }
 .header-actions .lang, .header-actions .signin { display: none; }
@@ -253,7 +270,7 @@ body.nav-open { overflow: hidden; }
 .card-grid { list-style: none; display: grid; grid-template-columns: 1fr; gap: var(--s3); }
 @media (min-width: 720px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.card { position: relative; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-lg); transition: border-color var(--dur) var(--ease); }
+.card { position: relative; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-lg); transition: border-color var(--dur) var(--ease); }
 .card:hover, .card:focus-within { border-color: var(--ink); }
 .card h3 { font-size: var(--fs-h4); }
 .card h3 a { color: var(--ink); text-decoration: none; }
@@ -297,7 +314,7 @@ body.nav-open { overflow: hidden; }
 .ind-list-label { margin-top: var(--s4); font-size: var(--fs-small); color: var(--ink-2); }
 
 /* Dark demo band */
-.cta-band { background: var(--brand-black); color: var(--dark-text); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+.cta-band { background: var(--green-deep); color: var(--green-dark-text); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
 .cta-band .container { display: grid; gap: var(--s3); }
 .cta-band h2 { color: var(--white); font-size: var(--fs-h2); }
 .cta-band p { font-size: var(--fs-lead); max-width: 56ch; }
@@ -545,14 +562,13 @@ body.nav-open { overflow: hidden; }
 .contact-lines a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--accent); }
 
 /* Footer: brand black, rich link columns */
-.site-footer { background: var(--brand-black); border-top: 1px solid var(--dark-rule); color: var(--dark-text); padding-block: var(--s8) var(--s4); font-size: var(--fs-small); }
+.site-footer { background: var(--green-deep); border-top: 1px solid var(--green-dark-rule); color: var(--green-dark-text); padding-block: var(--s8) var(--s4); font-size: var(--fs-small); }
 .footer-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s3); padding-bottom: var(--s6); border-bottom: 1px solid var(--dark-rule); }
 .footer-brand { grid-column: 1 / -1; }
 @media (min-width: 640px) { .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .footer-top { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .footer-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); padding-bottom: var(--s4); border-bottom: 1px solid var(--dark-rule); }
-.footer-brand .logo { color: var(--white); }
-.footer-brand .logo-word span { color: var(--dark-text); }
+.footer-brand .logo, .footer-brand .logo:hover { color: var(--green-bright); --logo-tick: var(--white); }
 .footer-brand p { max-width: 46ch; }
 .footer-contact { min-width: 220px; }
 .footer-contact .contact-name { color: var(--white); }
@@ -562,7 +578,7 @@ body.nav-open { overflow: hidden; }
 .site-footer a { color: var(--dark-text); text-decoration: none; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 32px; line-height: var(--lh-snug); }
 .site-footer a:hover { color: var(--white); text-decoration: underline; }
-.site-footer .contact-lines a { color: var(--brand-orange-dark); }
+.site-footer .contact-lines a { color: var(--green-bright); }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); justify-content: space-between; align-items: center; padding-top: var(--s4); }
 .footer-bottom ul { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .site-footer .lang--soon, .site-footer .soon-tag { color: var(--dark-text); }
@@ -574,7 +590,7 @@ body.nav-open { overflow: hidden; }
   .crumbs { gap: 0 var(--s1); }
 }
 
-::selection { background: var(--brand-orange-dark); color: var(--brand-black); }
+::selection { background: var(--green-bright); color: var(--brand-black); }
 
 /* Motion: two entrances, both short and only where they explain what happened (a panel opened). */
 @keyframes meyar-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
